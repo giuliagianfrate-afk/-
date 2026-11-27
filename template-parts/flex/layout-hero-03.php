@@ -27,7 +27,7 @@ $mobile_title  = $mobile_title ?: 'NOODLES';
         'decoding' => 'async',
       ]); ?>
     <?php else: ?>
-      <img class="hero-03__image-element" src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/page-title-subtitle.png'); ?>" alt="" loading="eager" decoding="async">
+      <img class="hero-03__image-element" src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/hero-03-image.png'); ?>" alt="" loading="eager" decoding="async">
     <?php endif; ?>
   </div>
 

@@ -2,8 +2,9 @@
  * Header
  */
 header {
-  background-color: white;
+  background-color: var(--theme-color-black);
   display: flex;
+  color: var(--theme-color-off-white);
   justify-content: space-between;
   align-items: center;
   position: fixed;

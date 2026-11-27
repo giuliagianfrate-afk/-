@@ -10,11 +10,17 @@ if (!function_exists('have_rows') || !have_rows('page_modules')) {
 
 while (have_rows('page_modules')) : the_row();
 
-  // Section-Optionen 
+  // Section-Optionen
+  $layout_name = get_row_layout();
+  $edge_to_edge_layouts = ['mixed_banner', 'banner_page_title_subtitle', 'banner', 'contact_card'];
+  $container = in_array($layout_name, $edge_to_edge_layouts, true)
+    ? 'none'
+    : (get_sub_field('container') ?: 'container-lg');
+
   $opts = [
-    'name'       => get_row_layout(),
-    'container'  => get_sub_field('container') ?: 'container-lg',
-    'padding_y'  => get_sub_field('padding_y') ?: 'py-5',
+    'name'       => $layout_name,
+    'container'  => $container,
+    'padding_y'  => in_array($layout_name, $edge_to_edge_layouts, true) ? 'none' : (get_sub_field('padding_y') ?: 'py-5'),
     'bg'         => get_sub_field('background') ?: 'none',
     'id'         => get_sub_field('id-anchor') ?: '',
     'show_on'    => get_sub_field('show-on') ?: 'everywhere',
@@ -81,11 +87,56 @@ while (have_rows('page_modules')) : the_row();
     case 'project_highlight':
       get_template_part('template-parts/flex/layout', 'project-highlight'); break;
 
+    case 'panel_image_feature':
+      get_template_part('template-parts/flex/layout', 'panel-image-feature'); break;
+
+    case 'panel_image_recipes':
+      get_template_part('template-parts/flex/layout', 'panel-image-recipes'); break;
+
     case 'page_title_subtitle':
       get_template_part('template-parts/flex/layout', 'page-title-subtitle'); break;
 
+    case 'hero_2':
+      get_template_part('template-parts/flex/layout', 'hero-2'); break;
+
     case 'hero_03':
       get_template_part('template-parts/flex/layout', 'hero-03'); break;
+
+    case 'contact_card':
+      get_template_part('template-parts/flex/layout', 'contact-card'); break;
+
+    case 'newsletter':
+      get_template_part('template-parts/flex/layout', 'newsletter'); break;
+
+    case 'panel_image_content':
+      get_template_part('template-parts/flex/layout', 'panel-image-content'); break;
+
+    case 'panel_framed_double':
+      get_template_part('template-parts/flex/layout', 'panel-framed-double'); break;
+
+    case 'card_grid_reviews':
+      get_template_part('template-parts/flex/layout', 'card-grid-reviews'); break;
+
+    case 'panel_image_3':
+      get_template_part('template-parts/flex/layout', 'panel-image-3'); break;
+
+    case 'banner_page_title_subtitle':
+      get_template_part('template-parts/flex/layout', 'banner-page-title-subtitle'); break;
+
+    case 'mixed_banner':
+      get_template_part('template-parts/flex/layout', 'mixed-banner'); break;
+
+    case 'footer':
+      get_template_part('template-parts/flex/layout', 'footer'); break;
+
+    case 'header':
+      get_template_part('template-parts/flex/layout', 'header'); break;
+
+    case 'card_grid_content_list':
+      get_template_part('template-parts/flex/layout', 'card-grid-content-list'); break;
+
+    case 'banner':
+      get_template_part('template-parts/flex/layout', 'banner'); break;
   }
 
   if (function_exists('section_close')) {
