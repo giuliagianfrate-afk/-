@@ -140,7 +140,7 @@
                 "py-5": "normaler Abstand",
                 "py-10": "großer Abstand"
             },
-            "default_value": "py-5",
+            "default_value": "0",
             "return_format": "value",
             "multiple": 0,
             "allow_null": 0,

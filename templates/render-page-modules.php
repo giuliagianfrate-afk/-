@@ -20,7 +20,7 @@ while (have_rows('page_modules')) : the_row();
   $opts = [
     'name'       => $layout_name,
     'container'  => $container,
-    'padding_y'  => in_array($layout_name, $edge_to_edge_layouts, true) ? 'none' : (get_sub_field('padding_y') ?: 'py-5'),
+    'padding_y'  => in_array($layout_name, $edge_to_edge_layouts, true) ? 'none' : (get_sub_field('padding_y') ?: 'py-0'),
     'bg'         => get_sub_field('background') ?: 'none',
     'id'         => get_sub_field('id-anchor') ?: '',
     'show_on'    => get_sub_field('show-on') ?: 'everywhere',
@@ -111,8 +111,8 @@ while (have_rows('page_modules')) : the_row();
     case 'panel_image_content':
       get_template_part('template-parts/flex/layout', 'panel-image-content'); break;
 
-    case 'panel_framed_double':
-      get_template_part('template-parts/flex/layout', 'panel-framed-double'); break;
+    case 'panel_image_framed':
+      get_template_part('template-parts/flex/layout', 'panel-image-framed'); break;
 
     case 'card_grid_reviews':
       get_template_part('template-parts/flex/layout', 'card-grid-reviews'); break;
@@ -128,6 +128,9 @@ while (have_rows('page_modules')) : the_row();
 
     case 'footer':
       get_template_part('template-parts/flex/layout', 'footer'); break;
+
+    case 'button':
+      get_template_part('template-parts/flex/layout', 'button'); break;
 
     case 'header':
       get_template_part('template-parts/flex/layout', 'header'); break;

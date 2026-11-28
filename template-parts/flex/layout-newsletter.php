@@ -12,8 +12,8 @@ $recipient_email   = get_sub_field('recipient_email');
 
 $form_status = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['projecttheme_newsletter_nonce'])) {
-  if (wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['projecttheme_newsletter_nonce'])), 'projecttheme_newsletter')) {
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['projecttheme_newsletter_action'])) {
+  if (wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['projecttheme_newsletter_nonce'] ?? '')), 'projecttheme_newsletter')) {
     $email = isset($_POST['newsletter_email']) ? sanitize_email(wp_unslash($_POST['newsletter_email'])) : '';
 
     if ($email && is_email($email)) {
@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['projecttheme_newslett
         $headers = array('Reply-To: ' . $email);
         $form_status = wp_mail($recipient_email, $subject, $body, $headers) ? 'success' : 'error';
       } else {
-        $form_status = 'success';
+        $form_status = 'error';
       }
     } else {
       $form_status = 'invalid';
@@ -40,6 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['projecttheme_newslett
   </div>
 
   <form class="newsletter__form" method="post">
+    <input type="hidden" name="projecttheme_newsletter_action" value="1">
     <?php wp_nonce_field('projecttheme_newsletter', 'projecttheme_newsletter_nonce'); ?>
 
     <label class="newsletter__field">

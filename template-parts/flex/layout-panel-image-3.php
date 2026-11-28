@@ -20,7 +20,7 @@ if (empty($items)) {
   $items = array_fill(0, 3, []);
 }
 ?>
-<div class="panel-image-3">
+<div class="panel-image-3<?php echo !$show_heading ? ' panel-image-3--without-heading' : ''; ?><?php echo !$show_subheading ? ' panel-image-3--without-subheading' : ''; ?><?php echo (!$show_heading || !$show_subheading) ? ' panel-image-3--hug' : ''; ?>">
   <?php if ($heading || $subheading): ?>
     <div class="panel-image-3__header">
       <?php if ($heading): ?>

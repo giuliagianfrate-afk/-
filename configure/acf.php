@@ -8,7 +8,7 @@ function section_open(array $opts = []) {
     $id        = $opts['id'] ?? '';
     $bg        = $opts['bg'] ?? 'none';
     $container = $opts['container'] ?? 'container-lg';
-    $py        = $opts['padding_y'] ?? 'py-5';
+    $py        = $opts['padding_y'] ?? 'py-0';
     $show      = $opts['show_on'] ?? 'everywhere'; // everywhere | only-mobile | only-desktop
 
     // Sichtbarkeits-Klassen mappen (Bootstrap)

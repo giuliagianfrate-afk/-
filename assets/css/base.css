@@ -18,3 +18,17 @@
 body{
   background-color: var(--theme-color-egg-white);
 }
+
+/* Flexible layouts should remain flush vertically.
+ * This also overrides legacy ACF padding choices on existing content. */
+section.section[class*=" py-"] {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.py-2,
+.py-5,
+.py-10 {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}

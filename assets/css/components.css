@@ -7,23 +7,96 @@
 
 /*** Button ***/
 
-.btn-primary,
-.btn-secondary {
-  border-radius: 0.75rem;
-  border:none;
-  padding: 0.75rem 1.5rem;
+.projecttheme-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-family: var(--theme-font-family-body);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.btn-primary {
-  background-color: var(--theme-color-primary);
-  color: white;
+.projecttheme-button--medium {
+  min-height: 54px;
+  padding: 15px;
 }
 
-.btn-secondary {
-  background-color: var(--theme-color-secondary);
-  color: white;
+.projecttheme-button--small {
+  min-height: 41px;
+  padding: 10px;
 }
 
+.projecttheme-button--long {
+  width: 305px;
+  max-width: 100%;
+  min-height: 54px;
+  padding: 15px;
+}
+
+.projecttheme-button--primary {
+  border-color: var(--theme-color-dark-red);
+  background: var(--theme-color-red);
+  color: var(--theme-color-egg-white);
+}
+
+.projecttheme-button--primary.projecttheme-button--hover,
+.projecttheme-button--primary:hover,
+.projecttheme-button--primary:focus-visible {
+  border-color: var(--theme-color-dark-gray);
+  background: var(--theme-color-black);
+  color: var(--theme-color-egg-white);
+}
+
+.projecttheme-button--subtle {
+  border-color: var(--theme-color-light-gray);
+  background: var(--theme-color-off-white);
+  color: var(--theme-color-black);
+}
+
+.projecttheme-button--subtle.projecttheme-button--hover,
+.projecttheme-button--subtle:hover,
+.projecttheme-button--subtle:focus-visible {
+  border-color: var(--theme-color-sand);
+  background: var(--theme-color-egg-white);
+  color: var(--theme-color-dark-red);
+}
+
+.projecttheme-button--disabled,
+.projecttheme-button--disabled:hover,
+.projecttheme-button--disabled:focus-visible {
+  border-color: var(--theme-color-light-gray);
+  background: #d9d9d9;
+  color: #b3b3b3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.projecttheme-button__label {
+  display: inline-block;
+}
+
+.projecttheme-button__icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+
+.projecttheme-button:focus-visible {
+  outline: 2px solid var(--theme-color-black);
+  outline-offset: 3px;
+}
+
+.projecttheme-button--disabled:focus-visible {
+  outline: none;
+}
 
 /*** Accordion ***/
 
@@ -208,4 +281,21 @@
   text-transform: uppercase;
   letter-spacing: 0;
   color: var(--theme-color-egg-white);
+}
+
+.projecttheme-button-align {
+  display: flex;
+  width: 100%;
+}
+
+.projecttheme-button-align--left {
+  justify-content: flex-start;
+}
+
+.projecttheme-button-align--center {
+  justify-content: center;
+}
+
+.projecttheme-button-align--right {
+  justify-content: flex-end;
 }
