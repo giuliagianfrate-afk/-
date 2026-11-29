@@ -59,6 +59,8 @@ $available_assets = [
   'arrow-right.svg',
   'x-primary.svg', 'x-primary-hover.svg',
   'x-subtle.svg', 'x-subtle-hover.svg', 'x-disabled.svg',
+  'instagram-primary.svg', 'instagram-primary-hover.svg',
+  'instagram-subtle.svg', 'instagram-subtle-hover.svg', 'instagram-disabled.svg',
 ];
 
 $selected_start_asset = in_array((string) $icon_start_asset, $available_assets, true)

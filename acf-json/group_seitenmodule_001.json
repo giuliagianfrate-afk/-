@@ -2147,6 +2147,22 @@
                             "append": ""
                         },
                         {
+                            "key": "field_hero_2_show_subheading",
+                            "label": "Untertitel anzeigen",
+                            "name": "show_subheading",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": { "width": "50", "class": "", "id": "" },
+                            "ui": 1,
+                            "ui_on_text": "Ja",
+                            "ui_off_text": "Nein",
+                            "default_value": 1,
+                            "message": ""
+                        },
+                        {
                             "key": "field_hero_2_subheading",
                             "label": "Untertitel",
                             "name": "subheading",
@@ -2154,9 +2170,17 @@
                             "type": "text",
                             "instructions": "",
                             "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": { "width": "", "class": "", "id": "" },
-                            "default_value": "SUBHEADING",
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_hero_2_show_subheading",
+                                        "operator": "==",
+                                        "value": "1"
+                                    }
+                                ]
+                            ],
+                            "wrapper": { "width": "50", "class": "", "id": "" },
+                            "default_value": "Subtitle",
                             "maxlength": "",
                             "allow_in_bindings": 0,
                             "placeholder": "",
@@ -2369,7 +2393,7 @@
                     ],
                     "min": "",
                     "max": "",
-                                       "acfe_flexible_category": [ "Interaktive Elemente" ],
+                                                                                                "acfe_flexible_category": [ "Interaktive Elemente" ],
                     "acfe_flexible_render_template": false,
                     "acfe_flexible_render_style": false,
                     "acfe_flexible_render_script": false,
@@ -3184,6 +3208,11 @@
                                 "x-subtle.svg": "X Subtle",
                                 "x-subtle-hover.svg": "X Subtle Hover",
                                 "x-disabled.svg": "X Disabled",
+                                "instagram-primary.svg": "Instagram Primary",
+                                "instagram-primary-hover.svg": "Instagram Primary Hover",
+                                "instagram-subtle.svg": "Instagram Subtle",
+                                "instagram-subtle-hover.svg": "Instagram Subtle Hover",
+                                "instagram-disabled.svg": "Instagram Disabled",
                                 "arrow-primary.svg": "Arrow Primary",
                                 "arrow-primary-hover.svg": "Arrow Primary Hover",
                                 "arrow-subtle.svg": "Arrow Subtle",
@@ -3246,7 +3275,12 @@
                                 "star-primary-hover.svg": "Star Primary Hover",
                                 "star-subtle.svg": "Star Subtle",
                                 "star-subtle-hover.svg": "Star Subtle Hover",
-                                "star-disabled.svg": "Star Disabled"
+                                "star-disabled.svg": "Star Disabled",
+                                "instagram-primary.svg": "Instagram Primary",
+                                "instagram-primary-hover.svg": "Instagram Primary Hover",
+                                "instagram-subtle.svg": "Instagram Subtle",
+                                "instagram-subtle-hover.svg": "Instagram Subtle Hover",
+                                "instagram-disabled.svg": "Instagram Disabled"
                             },
                             "default_value": "default",
                             "return_format": "value",
@@ -3748,6 +3782,28 @@
                                     "rows": 4,
                                     "placeholder": "",
                                     "new_lines": "br"
+                                },
+                                {
+                                    "key": "field_card_grid_content_list_card_icon",
+                                    "label": "Icon",
+                                    "name": "icon_asset",
+                                    "aria-label": "",
+                                    "type": "select",
+                                    "instructions": "Wähle das Icon für den Standort-Button.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": { "width": "", "class": "", "id": "" },
+                                    "choices": {
+                                        "map-pin.svg": "Map Pin",
+                                        "globe.svg": "Globe"
+                                    },
+                                    "default_value": "map-pin.svg",
+                                    "allow_null": 0,
+                                    "multiple": 0,
+                                    "ui": 1,
+                                    "ajax": 0,
+                                    "return_format": "value",
+                                    "placeholder": ""
                                 },
                                 {
                                     "key": "field_card_grid_content_list_card_link",

@@ -2,11 +2,15 @@
 /**
  * Partial: Hero 2
  * Fields: image (ID), heading (text), subheading (text), text (wysiwyg),
- *         mobile_intro (textarea), mobile_text (wysiwyg)
+ *         mobile_intro (textarea), mobile_text (wysiwyg), show_subheading (true_false)
  */
 
 $image_id    = get_sub_field('image');
 $heading     = get_sub_field('heading') ?: 'Heading';
+$show_subheading = get_sub_field('show_subheading');
+if ($show_subheading === null || $show_subheading === '') {
+  $show_subheading = true;
+}
 $subheading  = get_sub_field('subheading') ?: 'SUBHEADING';
 $text        = get_sub_field('text');
 $mobile_intro = get_sub_field('mobile_intro');
@@ -42,7 +46,7 @@ if (!$mobile_text) {
   <div class="hero-2__content">
     <div class="hero-2__header">
       <h2 class="hero-2__heading"><?php echo esc_html($heading); ?></h2>
-      <?php if ($subheading): ?>
+      <?php if ($show_subheading && $subheading): ?>
         <p class="hero-2__subheading"><?php echo esc_html($subheading); ?></p>
       <?php endif; ?>
     </div>

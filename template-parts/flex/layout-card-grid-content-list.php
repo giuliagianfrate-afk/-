@@ -12,7 +12,7 @@ if (empty($cards)) {
   $cards = array_fill(0, 3, []);
 }
 
-$map_pin = get_template_directory_uri() . '/assets/images/figma-card-grid-content-list/map-pin.svg';
+$icon_base = get_template_directory_uri() . '/assets/images/figma-card-grid-content-list';
 ?>
 <div class="card-grid-content-list" data-node-id="44:3922">
   <?php if ($heading || $subheading): ?>
@@ -34,6 +34,15 @@ $map_pin = get_template_directory_uri() . '/assets/images/figma-card-grid-conten
       $url = is_array($link) ? ($link['url'] ?? '') : '';
       $target = is_array($link) ? ($link['target'] ?: '_self') : '_self';
       $link_title = is_array($link) ? ($link['title'] ?: 'Button') : 'Button';
+
+      $icon_asset = $card['icon_asset'] ?? 'map-pin.svg';
+      if (is_array($icon_asset)) {
+        $icon_asset = $icon_asset['value'] ?? '';
+      }
+      $icon_asset = in_array((string) $icon_asset, ['map-pin.svg', 'globe.svg'], true)
+        ? (string) $icon_asset
+        : 'map-pin.svg';
+      $icon_url = esc_url($icon_base . '/' . $icon_asset);
     ?>
       <article class="card-grid-content-list__card">
         <div class="card-grid-content-list__body">
@@ -46,7 +55,7 @@ $map_pin = get_template_directory_uri() . '/assets/images/figma-card-grid-conten
 
           <?php if ($url): ?>
             <a class="projecttheme-button projecttheme-button--primary projecttheme-button--medium projecttheme-button--default card-grid-content-list__location-button" href="<?php echo esc_url($url); ?>" target="<?php echo esc_attr($target); ?>"<?php echo $target === '_blank' ? ' rel="noopener noreferrer"' : ''; ?>>
-              <img class="projecttheme-button__icon projecttheme-button__icon--start" src="<?php echo esc_url($map_pin); ?>" alt="" aria-hidden="true">
+              <img class="projecttheme-button__icon projecttheme-button__icon--start" src="<?php echo esc_url($icon_url); ?>" alt="" aria-hidden="true">
               <span class="projecttheme-button__label"><?php echo esc_html($link_title); ?></span>
             </a>
           <?php endif; ?>
