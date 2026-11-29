@@ -12,7 +12,7 @@ while (have_rows('page_modules')) : the_row();
 
   // Section-Optionen
   $layout_name = get_row_layout();
-  $edge_to_edge_layouts = ['mixed_banner', 'banner_page_title_subtitle', 'banner', 'contact_card'];
+  $edge_to_edge_layouts = ['mixed_banner', 'banner_page_title_subtitle', 'banner', 'contact_card', 'card_grid_content_list'];
   $container = in_array($layout_name, $edge_to_edge_layouts, true)
     ? 'none'
     : (get_sub_field('container') ?: 'container-lg');
@@ -83,7 +83,10 @@ while (have_rows('page_modules')) : the_row();
 
     case 'google_map':
       get_template_part('template-parts/flex/layout', 'google-map'); break;
-    
+
+    case 'map':
+      get_template_part('template-parts/flex/layout', 'map'); break;
+
     case 'project_highlight':
       get_template_part('template-parts/flex/layout', 'project-highlight'); break;
 

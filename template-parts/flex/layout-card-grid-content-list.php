@@ -1,61 +1,53 @@
 <?php
 /**
  * Partial: Card Grid Content List
- * Fields: heading (text), intro (wysiwyg), cards (repeater: image, title, text, link)
+ * Fields: heading, subheading, cards (repeater: title, text, link)
  */
 
-$heading = get_sub_field('heading') ?: 'Card grid content list';
-$intro = get_sub_field('intro');
+$heading = get_sub_field('heading') ?: 'Heading';
+$subheading = get_sub_field('subheading') ?: 'Subheading';
 $cards = get_sub_field('cards') ?: [];
 
 if (empty($cards)) {
   $cards = array_fill(0, 3, []);
 }
+
+$map_pin = get_template_directory_uri() . '/assets/images/figma-card-grid-content-list/map-pin.svg';
 ?>
-<div class="card-grid-content-list">
-  <?php if ($heading || $intro): ?>
+<div class="card-grid-content-list" data-node-id="44:3922">
+  <?php if ($heading || $subheading): ?>
     <header class="card-grid-content-list__header">
       <?php if ($heading): ?>
         <h2 class="card-grid-content-list__heading"><?php echo esc_html($heading); ?></h2>
       <?php endif; ?>
-      <?php if ($intro): ?>
-        <div class="card-grid-content-list__intro rte"><?php echo wp_kses_post($intro); ?></div>
+      <?php if ($subheading): ?>
+        <p class="card-grid-content-list__subheading"><?php echo esc_html($subheading); ?></p>
       <?php endif; ?>
     </header>
   <?php endif; ?>
 
   <div class="card-grid-content-list__grid">
     <?php foreach (array_slice($cards, 0, 6) as $card):
-      $image_id = $card['image'] ?? 0;
-      $title = $card['title'] ?? 'Card title';
-      $text = $card['text'] ?? 'Card text';
+      $title = $card['title'] ?? 'Title';
+      $text = $card['text'] ?? 'Body text for whatever you would like to say. Add main takeaway points, quotes, anecdotes, or even a very short story.';
       $link = $card['link'] ?? null;
       $url = is_array($link) ? ($link['url'] ?? '') : '';
-      $target = is_array($link) ? ($link['target'] ?? '') : '';
-      $link_title = is_array($link) ? ($link['title'] ?? 'Learn more') : 'Learn more';
+      $target = is_array($link) ? ($link['target'] ?: '_self') : '_self';
+      $link_title = is_array($link) ? ($link['title'] ?: 'Button') : 'Button';
     ?>
       <article class="card-grid-content-list__card">
-        <?php if ($image_id): ?>
-          <div class="card-grid-content-list__media">
-            <?php echo wp_get_attachment_image($image_id, 'large', false, [
-              'class' => 'card-grid-content-list__image',
-              'loading' => 'lazy',
-              'decoding' => 'async',
-            ]); ?>
-          </div>
-        <?php endif; ?>
-
         <div class="card-grid-content-list__body">
           <?php if ($title): ?>
             <h3 class="card-grid-content-list__title"><?php echo esc_html($title); ?></h3>
           <?php endif; ?>
           <?php if ($text): ?>
-            <p class="card-grid-content-list__text"><?php echo esc_html($text); ?></p>
+            <div class="card-grid-content-list__text"><?php echo wp_kses_post(wpautop($text)); ?></div>
           <?php endif; ?>
+
           <?php if ($url): ?>
-            <a class="card-grid-content-list__link" href="<?php echo esc_url($url); ?>"<?php echo $target ? ' target="' . esc_attr($target) . '" rel="noopener noreferrer"' : ''; ?>>
-              <?php echo esc_html($link_title ?: 'Learn more'); ?>
-              <span aria-hidden="true">&rarr;</span>
+            <a class="projecttheme-button projecttheme-button--primary projecttheme-button--medium projecttheme-button--default card-grid-content-list__location-button" href="<?php echo esc_url($url); ?>" target="<?php echo esc_attr($target); ?>"<?php echo $target === '_blank' ? ' rel="noopener noreferrer"' : ''; ?>>
+              <img class="projecttheme-button__icon projecttheme-button__icon--start" src="<?php echo esc_url($map_pin); ?>" alt="" aria-hidden="true">
+              <span class="projecttheme-button__label"><?php echo esc_html($link_title); ?></span>
             </a>
           <?php endif; ?>
         </div>
